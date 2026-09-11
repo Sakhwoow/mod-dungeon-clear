@@ -547,7 +547,7 @@ namespace
             swim.Reset();
             DcMovement::ResolveEscortConflict(bot);
             StallDungeonClear(botAI,
-                "Tried to swim across but got stuck underwater. Use 'dc skip' to move on.");
+                "Пытался переплыть, но застрял под водой. Используйте 'dc skip' для продолжения.");
             return true;
         }
 
@@ -852,7 +852,7 @@ DungeonClearAdvanceAction::Step DungeonClearAdvanceAction::TryBossNotPresentStal
                      "loaded) -> stalling: genuinely not spawned",
                      bot->GetName(), next->name, distToBoss, DC_BOSS_GRID_LOADED_RANGE);
             StallDungeonClear(botAI,
-                "Can't reach " + next->name + ": not spawned on this map. Use 'dc skip' to move to the next boss.");
+                "Не удалось достичь " + next->name + ": не найден на этой карте. Используйте 'dc skip' для перехода к следующему боссу.");
             return Step::ReturnFalse;
         }
         LOG_DEBUG("playerbots.dungeonclear",
@@ -1035,8 +1035,8 @@ DungeonClearAdvanceAction::Step DungeonClearAdvanceAction::DoStuckRecover(Advanc
                  bot->GetName(), next->name, appr.nudgeAttempts);
         appr.nudgeAttempts = 0;
         StallDungeonClear(botAI,
-            "Stuck near " + next->name + " — not making forward progress. "
-            "I'll try to clear nearby mobs; use 'dc skip' if it persists.");
+            "Застрял у " + next->name + " — движения вперёд нет. "
+            "Попробую зачистить ближних мобов; используйте 'dc skip', если проблема не исчезнет.");
         return Step::ReturnFalse;
     }
     return Step::ReturnFalse;
@@ -1245,9 +1245,9 @@ DungeonClearAdvanceAction::Step DungeonClearAdvanceAction::DoLongPathUnreachable
     // takes over from here, picking off whatever reachable hostiles
     // remain to potentially unblock the route.
     StallDungeonClear(botAI,
-        "Can't path to " + next->name + ": " +
-        (path.failureReason.empty() ? "no navigable route" : path.failureReason) +
-        ". I'll try to clear intervening mobs; if that doesn't help, 'dc skip' to move on.");
+        "Не могу проложить маршрут к " + next->name + ": " +
+        (path.failureReason.empty() ? "нет проходимого пути" : path.failureReason) +
+        ". Попробую зачистить мешающих мобов; если не поможет — 'dc skip'.");
     return Step::ReturnFalse;
 }
 
@@ -1693,9 +1693,9 @@ DungeonClearAdvanceAction::Step DungeonClearAdvanceAction::DoHopDoneEscalation(
              "attempts -> stalling",
              bot->GetName(), next->name, engageDist, DC_DONE_NOT_ENGAGED_LIMIT);
     StallDungeonClear(botAI,
-        "Can't reach " + next->name + ": the route dead-ends short of it "
-        "(likely on a ledge or across a gap the navmesh doesn't span). "
-        "Use 'dc skip' to move to the next boss.");
+        "Не удалось достичь " + next->name + ": маршрут обрывается, не доходя до цели "
+        "(вероятно, уступ или провал, который навмеш не охватывает). "
+        "Используйте 'dc skip' для перехода к следующему боссу.");
     return Step::ReturnFalse;
 }
 
@@ -1868,8 +1868,8 @@ DungeonClearAdvanceAction::Step DungeonClearAdvanceAction::DoOffLineRejoin(Advan
     appr.longPathExpiresMs = 0;
     follower = DungeonFollowerState{};
     StallDungeonClear(botAI,
-        "Stuck off the route to " + next->name + " — I can't path back to it from here. "
-        "I'll try to clear nearby mobs; use 'dc skip' if it persists.");
+        "Сбился с маршрута к " + next->name + " — не могу проложить обратный путь. "
+        "Попробую зачистить ближних мобов; используйте 'dc skip', если проблема не исчезнет.");
     return Step::ReturnFalse;
 }
 
@@ -1999,8 +1999,8 @@ DungeonClearAdvanceAction::Step DungeonClearAdvanceAction::DoMoveToFallback(Adva
             appr.longPathExpiresMs = 0;
             follower = DungeonFollowerState{};
             StallDungeonClear(botAI,
-                "Stuck near " + next->name + " — I have a path but movement isn't progressing. "
-                "I'll try to clear nearby mobs; use 'dc skip' if it persists.");
+                "Застрял у " + next->name + " — маршрут есть, но продвижения нет. "
+                "Попробую зачистить ближних мобов; используйте 'dc skip', если проблема не исчезнет.");
             return Step::ReturnFalse;
         }
         return Step::ReturnFalse;
@@ -2080,7 +2080,7 @@ bool DungeonClearAdvanceAction::Execute(Event /*event*/)
                  "[DC:{}] advance: no next boss (all dead/skipped) -> stalling",
                  bot->GetName());
         StallDungeonClear(botAI,
-            "Can't find a next boss: all remaining bosses are marked dead or skipped — try 'dc bosses' to inspect.");
+            "Следующий босс не найден: все оставшиеся боссы помечены как убитые или пропущенные — проверьте 'dc bosses'.");
         return false;
     }
 

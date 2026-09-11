@@ -868,7 +868,7 @@ bool DungeonClearEngageBossAction::Execute(Event event)
         if (DcTargeting::HasPendingSummonEvent(bot, context, next->entry))
             return false;
         StallDungeonClear(botAI,
-            "Can't reach " + next->name + ": not spawned on this map. Use 'dc skip' to move to the next boss.");
+            "Не удалось достичь " + next->name + ": не найден на этой карте. Используйте 'dc skip' для перехода к следующему боссу.");
         return false;
     }
 
@@ -997,8 +997,7 @@ bool DungeonClearEngageBossAction::Execute(Event event)
         if (AI_VALUE(DcPullContext&, DcKey::PullContext).abortTarget == boss->GetGUID())
         {
             StallDungeonClear(botAI,
-                "Can't pull " + next->name + " back to safe ground (the drag kept "
-                "failing). Use 'dc skip' to move to the next boss.");
+                "Не удалось оттащить " + next->name + " на безопасную позицию (ловля срывалась). Используйте 'dc skip' для перехода к следующему боссу.");
             return true;
         }
 
@@ -1130,8 +1129,8 @@ bool DungeonClearClearStalledAction::Execute(Event /*event*/)
         std::optional<DungeonBossInfo> next = AI_VALUE(std::optional<DungeonBossInfo>, DcKey::NextDungeonBoss);
         std::string const target_name = next.has_value() ? next->name : "the next boss";
         StallDungeonClear(botAI,
-            "Stuck near " + target_name + " and no reachable mobs left to clear. "
-            "Use 'dc skip' to move on or 'dc off' to stop.");
+            "Застрял у " + target_name + " — мобов для зачистки не осталось. "
+            "Используйте 'dc skip' для продолжения или 'dc off' для остановки.");
         context->GetValue<ObjectGuid>(DcKey::FallbackTarget)->Set(ObjectGuid::Empty);
         return false;
     }
@@ -2132,8 +2131,8 @@ bool DcObjectiveArriveAction::Execute(Event /*event*/)
     {
         // The event needs the human (something the bot can't drive). Stall so
         // the player can sort it; they can also `dc skip` past the objective.
-        StallDungeonClear(botAI, "I can't progress the event at " + next->name +
-                                     " on my own. Sort it and I'll continue, or `dc skip`.");
+        StallDungeonClear(botAI, "Не могу продвинуть событие у " + next->name +
+                                     " в одиночку. Разберитесь с ним, и я продолжу — или введите `dc skip`.");
         return true;
     }
 
@@ -2318,8 +2317,8 @@ bool DcRunEventAction::Execute(Event /*event*/)
 
     if (outcome == EventDriveOutcome::Stalled)
     {
-        StallDungeonClear(botAI, "I can't progress the event '" + ev->name +
-                                     "' on my own. Sort it and I'll continue, or `dc skip`.");
+        StallDungeonClear(botAI, "Не могу продвинуть событие '" + ev->name +
+                                     "' в одиночку. Разберитесь с ним — или введите `dc skip`.");
         return true;
     }
 
