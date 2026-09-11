@@ -105,7 +105,7 @@ namespace
     std::string FirstDeadName(Player* bot)
     {
         if (!bot)
-            return "Someone";
+            return "Кто-то";
         if (bot->isDead())
             return bot->GetName();
         if (Group* group = bot->GetGroup())
@@ -222,7 +222,7 @@ bool DcOnAction::Execute(Event event)
 {
     if (!IsAuthorized(bot, event))
     {
-        DcRefuse(botAI, bot, "Not authorized to enable dungeon clear");
+        DcRefuse(botAI, bot, "Нет прав для включения зачистки данжа");
         return false;
     }
     // Party chat fans `dc on` out to every bot the master owns, so non-leader
@@ -246,14 +246,14 @@ bool DcOnAction::Execute(Event event)
     }
     if (!bot->GetMap() || !bot->GetMap()->IsDungeon())
     {
-        DcRefuse(botAI, bot, "Not in a dungeon.");
+        DcRefuse(botAI, bot, "Не в подземелье.");
         return false;
     }
 
     auto const& bosses = AI_VALUE(std::vector<DungeonBossInfo>, DcKey::DungeonBosses);
     if (bosses.empty())
     {
-        DcRefuse(botAI, bot, "No bosses found for this map.");
+        DcRefuse(botAI, bot, "Боссы для этой карты не найдены.");
         return false;
     }
 
@@ -262,7 +262,7 @@ bool DcOnAction::Execute(Event event)
     // starts and the recovery immediately holds it while the rez happens.
     if (AnyPartyMemberDead(bot) && !DcRezRecovery::CanRecover(bot))
     {
-        DcRefuse(botAI, bot, FirstDeadName(bot) + " is dead — rez and try again.");
+        DcRefuse(botAI, bot, FirstDeadName(bot) + " мёртв — воскресите и повторите.");
         return false;
     }
 
@@ -326,8 +326,8 @@ bool DcOnAction::Execute(Event event)
     context->GetValue<DungeonClearSwimState&>(DcKey::SwimState)->Get().Reset();
 
     std::optional<DungeonBossInfo> next = AI_VALUE(std::optional<DungeonBossInfo>, DcKey::NextDungeonBoss);
-    std::string const target = next.has_value() ? next->name : "the next boss";
-    DcStatusPublisher::SendAddonMessage(botAI, "CHAT\tDungeon clear enabled. Heading to " + target + ".");
+    std::string const target = next.has_value() ? next->name : "следующему боссу";
+    DcStatusPublisher::SendAddonMessage(botAI, "CHAT\tЗачистка данжа включена. Движемся к " + target + ".");
 
     // Trigger instant status addon message update
     botAI->DoSpecificAction("dc status", event, true);
@@ -338,7 +338,7 @@ bool DcOffAction::Execute(Event event)
 {
     if (!IsAuthorized(bot, event))
     {
-        DcRefuse(botAI, bot, "Not authorized to disable dungeon clear");
+        DcRefuse(botAI, bot, "Нет прав для выключения зачистки данжа");
         return false;
     }
 
@@ -359,7 +359,7 @@ bool DcOffAction::Execute(Event event)
     // which all route through DisableDungeonClear. This closes the drift where
     // those paths never revoked the leader's daze immunity. The same "CHAT\t<reason>"
     // addon line and `dc status` refresh are emitted inside it.
-    DcActionShared::DisableDungeonClear(botAI, "Dungeon clear disabled.");
+    DcActionShared::DisableDungeonClear(botAI, "Зачистка данжа выключена.");
 
     // dc-off-only extras the shared teardown doesn't cover: clear the fallback
     // target, then hard-stop any in-flight advance/engage spline so the bot visibly
@@ -377,7 +377,7 @@ bool DcSkipAction::Execute(Event event)
 {
     if (!IsAuthorized(bot, event))
     {
-        DcRefuse(botAI, bot, "Not authorized to skip");
+        DcRefuse(botAI, bot, "Нет прав для пропуска");
         return false;
     }
     // Only the leader owns the run state. Non-leaders reached via the party-chat
@@ -387,7 +387,7 @@ bool DcSkipAction::Execute(Event event)
         return true;
     if (!DcRun::Of(context).enabled)
     {
-        DcRefuse(botAI, bot, "Dungeon clear is not enabled.");
+        DcRefuse(botAI, bot, "Зачистка данжа не активна.");
         return false;
     }
 
@@ -407,7 +407,7 @@ bool DcSkipAction::Execute(Event event)
             context->GetValue<std::unordered_set<uint32>&>(DcKey::Skipped)->Get().insert(latchKey);
             context->GetValue<std::string&>(DcKey::StallReason)->Get().clear();
             context->GetValue<std::string&>(DcKey::LastSaidReason)->Get().clear();
-            DcStatusPublisher::SendAddonMessage(botAI, "CHAT\tSkipped event '" + ev->name + "'.");
+            DcStatusPublisher::SendAddonMessage(botAI, "CHAT\tПропущено событие '" + ev->name + "'.");
             botAI->DoSpecificAction("dc status", event, true);
             return true;
         }
@@ -416,7 +416,7 @@ bool DcSkipAction::Execute(Event event)
     std::optional<DungeonBossInfo> current = AI_VALUE(std::optional<DungeonBossInfo>, DcKey::NextDungeonBoss);
     if (!current.has_value())
     {
-        DcRefuse(botAI, bot, "No current boss to skip.");
+        DcRefuse(botAI, bot, "Нет текущего босса для пропуска.");
         return false;
     }
 
@@ -445,11 +445,11 @@ bool DcSkipAction::Execute(Event event)
 
     if (after.has_value())
     {
-        DcStatusPublisher::SendAddonMessage(botAI, "CHAT\tSkipped " + current->name + ". Heading to " + after->name + ".");
+        DcStatusPublisher::SendAddonMessage(botAI, "CHAT\tПропущен " + current->name + ". Движемся к " + after->name + ".");
     }
     else
     {
-        DcStatusPublisher::SendAddonMessage(botAI, "CHAT\tSkipped " + current->name + ". No bosses left \xe2\x80\x94 disabling.");
+        DcStatusPublisher::SendAddonMessage(botAI, "CHAT\tПропущен " + current->name + ". Боссов не осталось \xe2\x80\x94 отключаем.");
         DcRun::Of(context).enabled = false;
         DcStatusPublisher::UnmarkActiveTank(bot->GetGUID());
     }
@@ -479,11 +479,11 @@ bool DcStatusAction::Execute(Event event)
     if (!silent)
     {
         std::ostringstream msg;
-        msg << "Dungeon clear: " << (enabled ? "on" : "off")
-            << ". Next boss: " << (next.has_value() ? next->name : "none")
-            << ". Skipped: " << skipped.size() << ".";
+        msg << "Зачистка: " << (enabled ? "вкл" : "выкл")
+            << ". Следующий босс: " << (next.has_value() ? next->name : "нет")
+            << ". Пропущено: " << skipped.size() << ".";
         if (!stall.empty())
-            msg << " Stalled: " << stall;
+            msg << " Заблокировано: " << stall;
         DcStatusPublisher::SendAddonMessage(botAI, "CHAT\t" + msg.str());
     }
 
@@ -521,7 +521,7 @@ bool DcBossesAction::Execute(Event event)
     if (bosses.empty())
     {
         if (!silent)
-            DcStatusPublisher::SendAddonMessage(botAI, "CHAT\tNo bosses found for this map.");
+            DcStatusPublisher::SendAddonMessage(botAI, "CHAT\tБоссы для этой карты не найдены.");
         DcStatusPublisher::SendAddonMessage(botAI, "BOSS_END");
         return true;
     }
@@ -654,7 +654,7 @@ bool DcBossesAction::Execute(Event event)
                 cleared.count(info.entry) ? "dead"
                 : skipped.count(info.entry) ? "skipped"
                                             : "alive";
-            std::string const objName = "Objective: " + info.name;
+            std::string const objName = "Задача: " + info.name;
             auto const annIt = eventAnnotation.find(info.entry);
             std::string const ann = annIt != eventAnnotation.end() ? annIt->second : "";
 
@@ -825,7 +825,11 @@ bool DcBossesAction::Execute(Event event)
             cleared.count(latchKey) ? "dead"
             : skipped.count(latchKey) ? "skipped"
                                       : "alive";
-        std::string const evName = "Event: " + ev->name;
+        std::string const evStatusRu =
+            cleared.count(latchKey) ? "завершено"
+            : skipped.count(latchKey) ? "пропущено"
+                                      : "активно";
+        std::string const evName = "Событие: " + ev->name;
 
         // Default off-path position; room-aggro pre-clears slot in ahead of their
         // gated boss with a "<bossIndex>-0.5" fractional index (guarding the
@@ -867,7 +871,7 @@ bool DcBossesAction::Execute(Event event)
         DcStatusPublisher::SendAddonMessage(botAI, evMsg.str());
 
         if (!silent)
-            DcStatusPublisher::SendAddonMessage(botAI, "CHAT\t" + evName + " [" + evStatus + "]");
+            DcStatusPublisher::SendAddonMessage(botAI, "CHAT\t" + evName + " [" + evStatusRu + "]");
     }
 
     DcStatusPublisher::SendAddonMessage(botAI, "BOSS_END");
@@ -878,7 +882,7 @@ bool DcGoAction::Execute(Event event)
 {
     if (!IsAuthorized(bot, event))
     {
-        DcRefuse(botAI, bot, "Not authorized to run go command");
+        DcRefuse(botAI, bot, "Нет прав для команды перемещения");
         return false;
     }
     // Leader owns the run; non-leaders reached via the chat-keyword fan-out
@@ -887,14 +891,14 @@ bool DcGoAction::Execute(Event event)
         return true;
     if (!DcRun::Of(context).enabled)
     {
-        DcRefuse(botAI, bot, "Dungeon clear is not enabled. Please enable it first.");
+        DcRefuse(botAI, bot, "Зачистка данжа не активна. Сначала включите её.");
         return false;
     }
 
     std::string const param = event.getParam();
     if (param.empty())
     {
-        DcRefuse(botAI, bot, "Usage: .dc go <boss name or entry>");
+        DcRefuse(botAI, bot, "Использование: .dc go <имя или id босса>");
         return false;
     }
 
@@ -964,7 +968,7 @@ bool DcGoAction::Execute(Event event)
             if (!matched)
             {
                 DcRefuse(botAI, bot, ev->name +
-                                 " happens on the way — there's no separate spot to send the tank to.");
+                                 " происходит по пути — нет отдельной точки для отправки танка.");
                 return false;
             }
             break;
@@ -973,14 +977,14 @@ bool DcGoAction::Execute(Event event)
 
     if (!matched)
     {
-        DcRefuse(botAI, bot, "Could not find boss matching: " + param);
+        DcRefuse(botAI, bot, "Не удалось найти босса: " + param);
         return false;
     }
 
     if (matched->kind == DungeonAnchorKind::Objective &&
         AI_VALUE(std::unordered_set<uint32>&, DcKey::ClearedAnchors).count(matched->entry))
     {
-        DcRefuse(botAI, bot, "Objective " + matched->name + " is already done.");
+        DcRefuse(botAI, bot, "Задача " + matched->name + " уже выполнена.");
         return false;
     }
 
@@ -989,7 +993,7 @@ bool DcGoAction::Execute(Event event)
     if (matched->kind == DungeonAnchorKind::Boss &&
         matched->encounterIndex < 32 && (completedMask & (1u << matched->encounterIndex)))
     {
-        DcRefuse(botAI, bot, "Boss " + matched->name + " is already dead (encounter complete).");
+        DcRefuse(botAI, bot, "Босс " + matched->name + " уже мёртв (столкновение завершено).");
         return false;
     }
 
@@ -1011,7 +1015,7 @@ bool DcGoAction::Execute(Event event)
     }
     if (present && !alive)
     {
-        DcRefuse(botAI, bot, "Boss " + matched->name + " is dead.");
+        DcRefuse(botAI, bot, "Босс " + matched->name + " мёртв.");
         return false;
     }
 
@@ -1046,7 +1050,7 @@ bool DcGoAction::Execute(Event event)
     // (see HaltAllMovement) so the tank doesn't coast down the old path first.
     HaltAllMovement(bot);
 
-    DcStatusPublisher::SendAddonMessage(botAI, "CHAT\tTargeting boss: " + matched->name + ". Navigating...");
+    DcStatusPublisher::SendAddonMessage(botAI, "CHAT\tЦель — босс: " + matched->name + ". Прокладываю маршрут...");
 
     botAI->DoSpecificAction("dc status", event, true);
     return true;
@@ -1056,7 +1060,7 @@ bool DcPauseAction::Execute(Event event)
 {
     if (!IsAuthorized(bot, event))
     {
-        DcRefuse(botAI, bot, "Not authorized to pause dungeon clear");
+        DcRefuse(botAI, bot, "Нет прав для паузы зачистки данжа");
         return false;
     }
 
@@ -1067,7 +1071,7 @@ bool DcPauseAction::Execute(Event event)
 
     if (!DcRun::Of(context).enabled)
     {
-        DcRefuse(botAI, bot, "Dungeon clear is not enabled.");
+        DcRefuse(botAI, bot, "Зачистка данжа не активна.");
         return false;
     }
 
@@ -1111,7 +1115,7 @@ bool DcPauseAction::Execute(Event event)
         if (bot && !bot->IsInCombat())
             HaltAllMovement(bot);
 
-        DcStatusPublisher::SendAddonMessage(botAI, "CHAT\tDungeon clear paused.");
+        DcStatusPublisher::SendAddonMessage(botAI, "CHAT\tЗачистка данжа на паузе.");
         botAI->DoSpecificAction("dc status", event, true);
         return true;
     }
@@ -1121,7 +1125,7 @@ bool DcPauseAction::Execute(Event event)
     // recover them, in which case resuming hands the corpse to the recovery.
     if (AnyPartyMemberDead(bot) && !DcRezRecovery::CanRecover(bot))
     {
-        DcRefuse(botAI, bot, FirstDeadName(bot) + " is dead — rez and try again.");
+        DcRefuse(botAI, bot, FirstDeadName(bot) + " мёртв — воскресите и повторите.");
         return false;
     }
 
@@ -1130,8 +1134,8 @@ bool DcPauseAction::Execute(Event event)
     ResetForResume(context);
 
     std::optional<DungeonBossInfo> next = AI_VALUE(std::optional<DungeonBossInfo>, DcKey::NextDungeonBoss);
-    std::string const target = next.has_value() ? next->name : "the next boss";
-    DcStatusPublisher::SendAddonMessage(botAI, "CHAT\tResumed. Heading to " + target + ".");
+    std::string const target = next.has_value() ? next->name : "следующему боссу";
+    DcStatusPublisher::SendAddonMessage(botAI, "CHAT\tВозобновлено. Движемся к " + target + ".");
     botAI->DoSpecificAction("dc status", event, true);
     return true;
 }
@@ -1155,9 +1159,9 @@ bool DcResumeOnDoorOpenedAction::Execute(Event event)
     ResetForResume(context);
 
     std::optional<DungeonBossInfo> next = AI_VALUE(std::optional<DungeonBossInfo>, DcKey::NextDungeonBoss);
-    std::string const target = next.has_value() ? next->name : "the next boss";
+    std::string const target = next.has_value() ? next->name : "следующему боссу";
     DcStatusPublisher::SendAddonMessage(
-        botAI, "CHAT\tDoor opened \xe2\x80\x94 resuming. Heading to " + target + ".");
+        botAI, "CHAT\tДверь открыта \xe2\x80\x94 возобновляем. Движемся к " + target + ".");
     botAI->DoSpecificAction("dc status", event, true);
     return true;
 }
@@ -1166,7 +1170,7 @@ bool DcPullAction::Execute(Event event)
 {
     if (!IsAuthorized(bot, event))
     {
-        DcRefuse(botAI, bot, "Not authorized to toggle advanced pull");
+        DcRefuse(botAI, bot, "Нет прав для переключения режима тяги");
         return false;
     }
 
@@ -1216,14 +1220,14 @@ bool DcPullAction::Execute(Event event)
                      bot->GetName(), label, param.empty() ? "toggle" : param);
     }
 
-    std::string chat = "CHAT\tAdvanced pull ";
-    char const* const when = enabled ? "" : " (applies when dungeon clear starts)";
+    std::string chat = "CHAT\tРежим: ";
+    char const* const when = enabled ? "" : " (применится при старте зачистки)";
     if (setting == 1u)
-        chat += std::string("enabled") + when + ".";
+        chat += std::string("Осторожно") + when + ".";
     else if (setting == 2u)
-        chat += std::string("set to dynamic (auto-deciding Leeroy vs pull per pack)") + when + ".";
+        chat += std::string("Динамически (авто-выбор: Быстро или Осторожно)") + when + ".";
     else
-        chat += std::string("disabled") + when + ".";
+        chat += std::string("Выкл") + when + ".";
     DcStatusPublisher::SendAddonMessage(botAI, chat);
     botAI->DoSpecificAction("dc status", event, true);
     return true;

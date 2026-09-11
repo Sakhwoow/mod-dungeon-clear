@@ -1027,7 +1027,7 @@ DungeonClearAdvanceAction::Step DungeonClearAdvanceAction::DoStuckRecover(Advanc
             LOG_INFO("playerbots.dungeonclear",
                      "[DC:{}] stuck ladder: navmesh-nudge {} of {} near {}",
                      bot->GetName(), appr.nudgeAttempts, DC_MAX_NUDGE_ATTEMPTS, next->name);
-            DcStatusPublisher::SendAddonMessage(botAI, "CHAT\tRepathing around " + next->name + " \xe2\x80\x94 nudging onto the navmesh.");
+            DcStatusPublisher::SendAddonMessage(botAI, "CHAT\tПересчёт маршрута вокруг " + next->name + " \xe2\x80\x94 выравнивание по навмешу.");
             return Step::ReturnTrue;
         }
         LOG_INFO("playerbots.dungeonclear",

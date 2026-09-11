@@ -327,7 +327,7 @@ namespace DcStrandedRecovery
 
         DcStatusPublisher::SendAddonMessage(
             leaderAI,
-            "CHAT\tRescued " + std::to_string(moved) +
-                (moved == 1 ? " stuck party member." : " stuck party members."));
+            "CHAT\tСпасён " + std::to_string(moved) +
+                (moved == 1 ? " застрявший участник группы." : " застрявших участника(ов) группы."));
     }
 }

@@ -205,7 +205,7 @@ namespace
                 if (run.rezAnnounceMs)
                     if (PlayerbotAI* botAI = GET_PLAYERBOT_AI(bot))
                         DcStatusPublisher::SendAddonMessage(
-                            botAI, "CHAT\tParty restored \xe2\x80\x94 resuming.");
+                            botAI, "CHAT\tГруппа восстановлена \xe2\x80\x94 продолжаем.");
                 run.rezPendingSinceMs = 0;
                 run.rezAnnounceMs = 0;
             }
@@ -686,10 +686,10 @@ namespace DcRezRecovery
         if (plan.verdict.outcome != DcRezDecision::Outcome::Hold)
             return "";
         if (plan.verdict.reason == DcRezDecision::Reason::WaitingOnHuman)
-            return "Waiting for you to resurrect " + plan.targetName + ".";
+            return "Воскресите " + plan.targetName + ".";
         if (plan.verdict.reason == DcRezDecision::Reason::BlockedWaiting)
-            return "Can't resurrect " + plan.targetName +
-                   " while the encounter is in progress.";
-        return plan.rezzerName + " is coming to resurrect " + plan.targetName + ".";
+            return "Нельзя воскресить " + plan.targetName +
+                   " во время боя.";
+        return plan.rezzerName + " идёт воскресить " + plan.targetName + ".";
     }
 }

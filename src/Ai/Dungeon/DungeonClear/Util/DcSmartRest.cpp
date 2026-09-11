@@ -206,9 +206,9 @@ namespace DcSmartRest
 
             std::string reason;
             if (m.hpPct < DcSmartRestDecision::HpReleaseBar(m, in))
-                reason = "hp " + std::to_string(static_cast<int>(m.hpPct)) + "%";
+                reason = "хп " + std::to_string(static_cast<int>(m.hpPct)) + "%";
             else
-                reason = "mana " + std::to_string(static_cast<int>(m.manaPct)) + "%";
+                reason = "мана " + std::to_string(static_cast<int>(m.manaPct)) + "%";
 
             if (parts.size() < MAX_NAMED)
                 parts.push_back(players[i]->GetName() + " (" + reason + ")");
@@ -219,7 +219,7 @@ namespace DcSmartRest
         if (parts.empty())
             return "";
 
-        std::string out = "Smart Rest: waiting on ";
+        std::string out = "Умный отдых: ожидание ";
         for (size_t i = 0; i < parts.size(); ++i)
         {
             if (i)
@@ -227,7 +227,7 @@ namespace DcSmartRest
             out += parts[i];
         }
         if (extra)
-            out += " +" + std::to_string(extra) + " more";
+            out += " +" + std::to_string(extra) + " ещё";
         return out;
     }
 }

@@ -249,13 +249,13 @@ std::string DcStatusPublisher::BuildStatusPayload(PlayerbotAI* botAI)
         stateStr = "pulling";
         // A line-of-sight pull (ranged pack) is called out so the player knows the
         // tank is deliberately dragging the casters out of sight, not just kiting.
-        char const* losTag = pull.losPull ? " (out of line of sight)" : "";
+        char const* losTag = pull.losPull ? " (вне линии видимости)" : "";
         if (pullPhase == static_cast<uint32>(DcPullPhase::Returning))
             detail = pull.losPull
-                         ? "Pulling the ranged pack back to camp, out of line of sight."
-                         : "Pulling the pack back to camp.";
+                         ? "Тяга дальнобойных мобов к лагерю (вне линии видимости)."
+                         : "Тяга мобов к лагерю.";
         else
-            detail = std::string("Pulling — party holding at camp") + losTag + ".";
+            detail = std::string("Тяга — группа держится в лагере") + losTag + ".";
     }
     else if (enabled && bot)
     {
@@ -275,14 +275,14 @@ std::string DcStatusPublisher::BuildStatusPayload(PlayerbotAI* botAI)
             if (currentTarget && next.has_value() && currentTarget->GetEntry() == next->entry)
             {
                 stateStr = "fighting_boss";
-                detail = "Engaging " + bossName + ".";
+                detail = "Бой с боссом: " + bossName + ".";
             }
             else
             {
                 stateStr = "fighting_trash";
                 detail = (currentTarget && !currentTarget->GetName().empty())
-                             ? ("Fighting " + currentTarget->GetName() + ".")
-                             : "Clearing trash from the path.";
+                             ? ("Бой: " + currentTarget->GetName() + ".")
+                             : "Зачистка мобов на пути.";
             }
         }
         // "Blocked by a door" must be LIVE truth, not cache residue: the
@@ -307,14 +307,14 @@ std::string DcStatusPublisher::BuildStatusPayload(PlayerbotAI* botAI)
         {
             stateStr = "resting";
             std::string const who = DcRezRecovery::DescribeWait(bot);
-            detail = who.empty() ? "Recovering a fallen party member." : who;
+            detail = who.empty() ? "Восстановление павшего участника группы." : who;
         }
         else if (AI_VALUE(bool, DcKey::Stock::HasAvailableLoot) || AI_VALUE(bool, DcKey::Stock::CanLoot) ||
                  DcPartyState::IsAnyPartyMemberLooting(bot))
         {
             stateStr = "looting";
             std::string const who = DcPartyState::DescribePartyLooting(bot);
-            detail = who.empty() ? "Collecting loot." : (who + ".");
+            detail = who.empty() ? "Сбор добычи." : (who + ".");
         }
         // Smart Rest: the latch IS the recovery wait — read it (never update;
         // the between-pulls gate owns updates) and name who is still short of
@@ -323,7 +323,7 @@ std::string DcStatusPublisher::BuildStatusPayload(PlayerbotAI* botAI)
         {
             stateStr = "resting";
             std::string const who = DcSmartRest::DescribeWait(bot);
-            detail = who.empty() ? "Resting the party." : (who + ".");
+            detail = who.empty() ? "Группа отдыхает." : (who + ".");
         }
         // Status display must use the SAME spread the advance gate enforces, or
         // the tank parks at the limit while still reporting "En route" instead
@@ -341,7 +341,7 @@ std::string DcStatusPublisher::BuildStatusPayload(PlayerbotAI* botAI)
             std::string const who = DcPartyState::DescribePartyNotReady(bot, rest.minHp, rest.minMp,
                                                                             gate.maxSpread, gate.anchor,
                                                                             gate.maxTankGap);
-            detail = who.empty() ? "Waiting for the party to recover." : (who + ".");
+            detail = who.empty() ? "Ожидание готовности группы." : (who + ".");
         }
         else if (!stall.empty())
         {
@@ -356,7 +356,7 @@ std::string DcStatusPublisher::BuildStatusPayload(PlayerbotAI* botAI)
         else if (DcTargeting::IsRoomClearActive(bot, context))
         {
             stateStr = "clearing_room";
-            detail = "Clearing the room before pulling " + bossName + ".";
+            detail = "Зачистка зала перед тягой " + bossName + ".";
         }
         else
         {
@@ -370,29 +370,29 @@ std::string DcStatusPublisher::BuildStatusPayload(PlayerbotAI* botAI)
             if (phase == "recovering")
             {
                 stateStr = "recovering";
-                detail = "Stuck; replanning the route to " + bossName + ".";
+                detail = "Застрял; пересчёт маршрута к " + bossName + ".";
             }
             else if (phase == "pursuing")
             {
                 stateStr = "pursuing";
-                detail = "Closing in on " + bossName + ".";
+                detail = "Сближение с " + bossName + ".";
             }
             else if (next.has_value() && !routeReady)
             {
                 // A boss is selected but no route to it is cached yet: the tank
                 // is between picking the target and its first path build.
                 stateStr = "pathing";
-                detail = "Plotting a route to " + bossName + ".";
+                detail = "Построение маршрута к " + bossName + ".";
             }
             else if (phase == "moving" || bot->isMoving())
             {
                 stateStr = "moving";
-                detail = next.has_value() ? ("En route to " + bossName + ".") : "Advancing.";
+                detail = next.has_value() ? ("Маршрут к " + bossName + ".") : "Продвижение.";
             }
             else
             {
                 stateStr = "idle";
-                detail = next.has_value() ? ("Holding near " + bossName + ".") : "Idle.";
+                detail = next.has_value() ? ("Ожидание у " + bossName + ".") : "В ожидании.";
             }
         }
     }

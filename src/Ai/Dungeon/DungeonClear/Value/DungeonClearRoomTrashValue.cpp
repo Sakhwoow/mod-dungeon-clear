@@ -367,8 +367,8 @@ GuidVector DungeonClearRoomTrashValue::Calculate()
         {
             noteSent = true;
             DcStatusPublisher::SendAddonMessage(
-                botAI, "CHAT\tCouldn't fully clear the room before " + next->name +
-                           " — pulling anyway (some adds will join).");
+                botAI, "CHAT\tНе удалось полностью зачистить зал перед " + next->name +
+                           " \xe2\x80\x94 тянем в любом случае (часть добавок присоединится).");
         }
         LOG_INFO("playerbots.dungeonclear",
                  "[DC:{}] room-clear gave up on {} ({} left after {}s) -> pulling boss",

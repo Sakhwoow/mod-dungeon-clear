@@ -545,9 +545,9 @@ std::string DcPartyState::DescribePartyNotReady(Player* bot,
             ((spreadAnchor ? member->GetDistance(*spreadAnchor)
                            : bot->GetDistance(member)) > maxSpread ||
              (maxTankGap > 0.0f && bot->GetDistance(member) > maxTankGap)))
-            reason = "out of range";
+            reason = "не в зоне";
         else if (member->GetHealthPct() < minHpPct)
-            reason = "low HP";
+            reason = "мало хп";
         else if (member->getPowerType() == POWER_MANA)
         {
             uint32 const maxMp = member->GetMaxPower(POWER_MANA);
@@ -555,7 +555,7 @@ std::string DcPartyState::DescribePartyNotReady(Player* bot,
             {
                 float const mpPct = 100.0f * float(member->GetPower(POWER_MANA)) / float(maxMp);
                 if (mpPct < minMpPct)
-                    reason = "low mana";
+                    reason = "мало маны";
             }
         }
 
@@ -571,7 +571,7 @@ std::string DcPartyState::DescribePartyNotReady(Player* bot,
     if (parts.empty())
         return "";
 
-    std::string out = "Waiting on ";
+    std::string out = "Ожидание: ";
     for (size_t i = 0; i < parts.size(); ++i)
     {
         if (i)
@@ -579,7 +579,7 @@ std::string DcPartyState::DescribePartyNotReady(Player* bot,
         out += parts[i];
     }
     if (extra)
-        out += " +" + std::to_string(extra) + " more";
+        out += " +" + std::to_string(extra) + " ещё";
     return out;
 }
 std::string DcPartyState::DescribePartyLooting(Player* bot)
@@ -630,7 +630,7 @@ std::string DcPartyState::DescribePartyLooting(Player* bot)
         out += names[i];
     }
     if (extra)
-        out += " +" + std::to_string(extra) + " more";
-    out += " looting";
+        out += " +" + std::to_string(extra) + " ещё";
+    out += " лутает";
     return out;
 }

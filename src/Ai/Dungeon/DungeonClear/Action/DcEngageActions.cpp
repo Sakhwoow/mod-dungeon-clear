@@ -913,8 +913,8 @@ bool DungeonClearEngageBossAction::Execute(Event event)
                      "[DC:{}] wait-at-boss: holding at {} '{}' for the player's resume",
                      bot->GetName(), boss->GetGUID().ToString(), next->name);
             DcStatusPublisher::SendAddonMessage(
-                botAI, "CHAT\tWaiting at " + next->name +
-                           " \xE2\x80\x94 hit Resume when your party is ready.");
+                botAI, "CHAT\tОжидание у " + next->name +
+                           " \xE2\x80\x94 нажмите Возобновить, когда группа будет готова.");
             botAI->DoSpecificAction("dc status", event, true);
             return true;
         }
@@ -1143,7 +1143,7 @@ bool DungeonClearClearStalledAction::Execute(Event /*event*/)
     if (lastAnnounced != target->GetGUID())
     {
         context->GetValue<ObjectGuid>(DcKey::FallbackTarget)->Set(target->GetGUID());
-        DcStatusPublisher::SendAddonMessage(botAI, "CHAT\tClearing path \xe2\x80\x94 pulling " + std::string(target->GetName()) + ".");
+        DcStatusPublisher::SendAddonMessage(botAI, "CHAT\tРасчистка пути \xe2\x80\x94 тяга " + std::string(target->GetName()) + ".");
     }
 
     // Don't clear the stall reason here — only a successful Advance does that.
@@ -1293,8 +1293,8 @@ namespace
             return;
         }
         if (static_cast<uint32>(now - prog.escortProgressMs) >= DC_ESCORT_DEAD_AIR_MS)
-            StallDungeonClear(botAI, "Escort stalled: I can't keep up with " + whom +
-                                         ". Clear my path and I'll continue, or `dc skip`.");
+            StallDungeonClear(botAI, "Эскорт прерван: не могу следовать за " + whom +
+                                         ". Очистите путь и я продолжу, или используйте `dc skip`.");
     }
 }
 
@@ -2144,7 +2144,7 @@ bool DcObjectiveArriveAction::Execute(Event /*event*/)
     if (cleared.insert(next->entry).second)
     {
         ClearStall(context);
-        DcStatusPublisher::SendAddonMessage(botAI, "CHAT\tReached " + next->name + " \xe2\x80\x94 continuing.");
+        DcStatusPublisher::SendAddonMessage(botAI, "CHAT\tДостигнут " + next->name + " \xe2\x80\x94 продолжаем.");
         LOG_DEBUG("playerbots.dungeonclear",
                   "[dungeon-clear] {} reached objective '{}' (entry {}) — marked cleared",
                   bot->GetName(), next->name, next->entry);
@@ -2384,7 +2384,7 @@ bool DcRunEventAction::Execute(Event /*event*/)
     if (cleared.insert(DungeonEventExecutor::ConditionalLatchKey(ev->id)).second)
     {
         ClearStall(context);
-        DcStatusPublisher::SendAddonMessage(botAI, "CHAT\tEvent '" + ev->name + "' done \xe2\x80\x94 continuing.");
+        DcStatusPublisher::SendAddonMessage(botAI, "CHAT\tСобытие '" + ev->name + "' завершено \xe2\x80\x94 продолжаем.");
         LOG_DEBUG("playerbots.dungeonclear",
                   "[dungeon-clear] {} completed conditional event '{}' (id {}) — latched",
                   bot->GetName(), ev->name, ev->id);

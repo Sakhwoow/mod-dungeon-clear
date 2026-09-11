@@ -239,8 +239,8 @@ namespace DcCombatPurge
 
         if (PlayerbotAI* leaderAI = GET_PLAYERBOT_AI(leader))
             DcStatusPublisher::SendAddonMessage(
-                leaderAI, "CHAT\tBroke combat with " + std::to_string(cleared) +
-                              (cleared == 1 ? " unreachable enemy." : " unreachable enemies."));
+                leaderAI, "CHAT\tПрерван бой с " + std::to_string(cleared) +
+                              (cleared == 1 ? " недосягаемым врагом." : " недосягаемыми врагами."));
 
         return cleared;
     }
