@@ -670,12 +670,12 @@ void DungeonClearCombatStrategy::AppendTargetExclusions(GuidSet& exclusions,
     // holds; it is exactly wrong for an OUT-OF-ORDER boss, where a tank answering
     // a creature two rooms ahead is the thing that walks the raid there. So the
     // carve-out moved into the row (`alsoTank`) rather than staying here.
-    if (type != TargetValueExclusionType::Dps &&
-        type != TargetValueExclusionType::Attacker &&
-        type != TargetValueExclusionType::Tank)
+    if (type != TargetValueExclusionType::DpsTarget &&
+        type != TargetValueExclusionType::DebuffTarget &&
+        type != TargetValueExclusionType::TankTarget)
         return;
 
-    bool const forTank = type == TargetValueExclusionType::Tank;
+    bool const forTank = type == TargetValueExclusionType::TankTarget;
 
     Player* const self = botAI ? botAI->GetBot() : nullptr;
     if (!self)
