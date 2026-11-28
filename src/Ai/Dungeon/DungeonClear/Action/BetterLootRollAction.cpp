@@ -188,7 +188,8 @@ bool DungeonClearBetterLootRollAction::IsFutureWearable(ItemTemplate const* prot
 
     // CanUseItem checks faction, class/race, skill and spell BEFORE level, so
     // this exact error means the level requirement is the only blocker.
-    return bot->BotCanUseItem(proto) == EQUIP_ERR_CANT_EQUIP_LEVEL_I;
+    // (BotCanUseItem was removed from the core; relic slots are not equipped by level checks here.)
+    return bot->CanUseItem(proto) == EQUIP_ERR_CANT_EQUIP_LEVEL_I;
 }
 
 RollVote DungeonClearBetterLootRollAction::CalculateFutureVote(ItemTemplate const* proto, int32 randomProperty)
