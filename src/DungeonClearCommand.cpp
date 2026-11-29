@@ -944,8 +944,8 @@ public:
         handler->SendSysMessage(Acore::StringFormat(
             "{}{} at level {} — ilvl= choices (server default is {}):", row->name,
             heroic ? " heroic" : "", level,
-            sPlayerbotAIConfig.autoGearScoreLimit > 0
-                ? std::to_string(sPlayerbotAIConfig.autoGearScoreLimit)
+            sPlayerbotAIConfig.AutoGearScoreLimit > 0
+                ? std::to_string(sPlayerbotAIConfig.AutoGearScoreLimit)
                 : std::string("unlimited")));
         for (DcTestGearTiers::Choice const& choice : DcTestGearTiers::Ladder(row->mapId, level))
             handler->SendSysMessage(Acore::StringFormat("  ilvl={:<4} {}", choice.ilvl, choice.label));

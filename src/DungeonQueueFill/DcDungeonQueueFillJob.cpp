@@ -466,7 +466,7 @@ void DcDungeonQueueFillJob::TickPlanning()
         DcSettings::GetUInt(ObjectGuid::Empty, "DungeonQueueFill.GearIlvl"));
     spec.quality = DcSettings::GetUInt(ObjectGuid::Empty, "DungeonQueueFill.GearQuality");
     DcTestGearTiers::Resolved const gear = DcTestGearTiers::Resolve(
-        spec, sPlayerbotAIConfig.autoGearScoreLimit, sPlayerbotAIConfig.autoGearQualityLimit);
+        spec, sPlayerbotAIConfig.AutoGearScoreLimit, sPlayerbotAIConfig.AutoGearQualityLimit);
     _gearIlvl = gear.ilvl;
     _gearQuality = gear.quality;
     _gearScoreLimit =

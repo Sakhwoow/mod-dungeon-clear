@@ -15,7 +15,7 @@ namespace
     // Same reach as the other two hazard values: every consumer (camp anchors,
     // standoff rings, skirt legs, the vacate retreat) works within a pull's reach
     // of the bot.
-    float TrapHazardRange() { return sPlayerbotAIConfig.sightDistance; }
+    float TrapHazardRange() { return sPlayerbotAIConfig.SightDistance; }
 }
 
 DungeonClearTrapHazardsValue::DungeonClearTrapHazardsValue(PlayerbotAI* botAI)

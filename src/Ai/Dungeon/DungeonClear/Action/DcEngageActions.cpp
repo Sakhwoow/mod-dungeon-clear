@@ -486,7 +486,7 @@ bool DungeonClearEngageActionBase::EngageDirect(Unit* target)
         if (!bot->IsHostileTo(creature))
             creature->EngageWithTarget(bot);
     botAI->ChangeEngine(BOT_STATE_COMBAT);
-    botAI->SetNextCheckDelay(sPlayerbotAIConfig.reactDelay);
+    botAI->SetNextCheckDelay(sPlayerbotAIConfig.ReactDelay);
     return true;
 }
 

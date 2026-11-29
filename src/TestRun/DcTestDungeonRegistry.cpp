@@ -191,9 +191,9 @@ namespace DcTestDungeonRegistry
         // default" entry, not an authority — the worldserver resolves the real
         // values when the run starts.
         s << ",\"gearDefaults\":{\"ilvl\":"
-          << (sPlayerbotAIConfig.autoGearScoreLimit > 0 ? sPlayerbotAIConfig.autoGearScoreLimit : 0)
+          << (sPlayerbotAIConfig.AutoGearScoreLimit > 0 ? sPlayerbotAIConfig.AutoGearScoreLimit : 0)
           << ",\"quality\":"
-          << (sPlayerbotAIConfig.autoGearQualityLimit > 0 ? sPlayerbotAIConfig.autoGearQualityLimit
+          << (sPlayerbotAIConfig.AutoGearQualityLimit > 0 ? sPlayerbotAIConfig.AutoGearQualityLimit
                                                           : 3)
           << "},\"qualities\":[";
         for (std::uint32_t q = 1; q <= 5; ++q)

@@ -912,7 +912,7 @@ Unit* DcTargeting::FindNearestReachableHostile(Player* bot)
 
     // Match the cap PullRequestAction enforces — anything past this gets
     // silently rejected by the pull pipeline, so don't even consider it.
-    float const maxPullDistance = sPlayerbotAIConfig.reactDistance * 3.0f;
+    float const maxPullDistance = sPlayerbotAIConfig.ReactDistance * 3.0f;
 
     // Collect candidate hostiles from every loaded creature on the map, sort
     // by distance, then take the first one we can actually path to AND that

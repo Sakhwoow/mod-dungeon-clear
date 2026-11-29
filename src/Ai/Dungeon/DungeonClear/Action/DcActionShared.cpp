@@ -212,7 +212,7 @@ namespace DcActionShared
         //
         // It used to ask botAI->GetRange("shoot"), described here as the "real weapon
         // range". It is nothing of the sort: PlayerbotAI::GetRange maps "shoot"
-        // straight to sPlayerbotAIConfig.shootDistance, a config knob for how close a
+        // straight to sPlayerbotAIConfig.ShootDistance, a config knob for how close a
         // bot likes to stand when shooting, which defaults to 5.0 and is not set in
         // this deployment. So the pick came back as min 8 / max 5 — an empty interval.
         // Even with the HasSpell gate gone, the caller's `d >= minRange && d <=

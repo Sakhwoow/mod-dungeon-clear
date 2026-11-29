@@ -2131,7 +2131,7 @@ bool DungeonClearHealRepositionTrigger::IsActive()
     // out-of-LOS member is dying.
     Unit* visible = AI_VALUE(Unit*, DcKey::Stock::PartyToHeal);
     if (visible && visible->IsAlive() &&
-        visible->GetHealthPct() < sPlayerbotAIConfig.mediumHealth &&
+        visible->GetHealthPct() < sPlayerbotAIConfig.MediumHealth &&
         bot->IsWithinLOSInMap(visible))
         return false;
 
