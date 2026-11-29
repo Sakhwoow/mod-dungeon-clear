@@ -4,6 +4,7 @@
  */
 
 #include "DungeonEventExecutor.h"
+#include "SpellHistory.h"
 
 #include <algorithm>
 #include <cmath>
@@ -1235,7 +1236,7 @@ StepResult DungeonEventExecutor::RunStep(Player* bot, AiObjectContext* context,
             //    crate that simply never counted. Walking 48-81yd between crates
             //    usually covers the wait; this makes that an optimisation rather
             //    than an assumption.
-            if (step.spellId && bot->HasSpellCooldown(step.spellId))
+            if (step.spellId && bot->GetSpellHistory()->HasCooldown(step.spellId))
                 return StepResult::Running;
 
             // The item use (an instant cast here, but never assume) is already in
